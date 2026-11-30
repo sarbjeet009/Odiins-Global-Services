@@ -6,6 +6,8 @@
 // ==============================================================================
 
 var DEFAULT_TELEGRAM_BOT_TOKEN = "8971100286:AAGyn87yt6xgQr0N1GFv6G4QU7HR9HfJvpc";
+var CORPORATE_EMAIL = "corporate@odiins.in";
+var WHATSAPP_ADMIN_PHONE = "918655821824"; // Target WhatsApp for instant alerts
 
 // ==============================================================================
 // 1. REAL-TIME LEAD CAPTURE, CRM TWO-WAY UPDATES & TELEGRAM WEBHOOK (doPost)
@@ -95,26 +97,42 @@ function doPost(e) {
       data.message || ""
     ]);
 
-    // Send Instant Push Alert to Telegram Admin!
+    var leadPayload = {
+      id: generatedId,
+      name: data.name,
+      phone: data.phone,
+      category: category,
+      district: data.district,
+      location: data.areaCity || data.location,
+      requirement: data.requirement || data.formType,
+      adSource: data.adSource,
+      message: data.message
+    };
+
+    // 1. Instant Email Notification to corporate@odiins.in
     try {
-      sendTelegramNewLeadAlert({
-        id: generatedId,
-        name: data.name,
-        phone: data.phone,
-        category: category,
-        district: data.district,
-        location: data.areaCity || data.location,
-        requirement: data.requirement || data.formType,
-        adSource: data.adSource,
-        message: data.message
-      });
+      sendCorporateEmailAlert(leadPayload);
+    } catch (mailErr) {
+      Logger.log("Email alert error: " + mailErr.toString());
+    }
+
+    // 2. Instant WhatsApp API Notification to +91 86558 21824
+    try {
+      sendWhatsAppLeadAlert(leadPayload);
+    } catch (waErr) {
+      Logger.log("WhatsApp alert error: " + waErr.toString());
+    }
+
+    // 3. Instant Push Alert to Telegram Admin (if configured)
+    try {
+      sendTelegramNewLeadAlert(leadPayload);
     } catch (teleErr) {
       Logger.log("Telegram alert error: " + teleErr.toString());
     }
 
     return ContentService.createTextOutput(JSON.stringify({ 
       result: "success", 
-      message: "Lead recorded in Google Sheet and Telegram notified",
+      message: "Lead recorded in Google Sheet, email sent to corporate@odiins.in, and WhatsApp alert triggered",
       id: generatedId 
     })).setMimeType(ContentService.MimeType.JSON);
 
@@ -355,6 +373,166 @@ function answerTelegramCallback(callbackQueryId, notificationText) {
       muteHttpExceptions: true
     });
   } catch (err) {}
+}
+
+/**
+ * Instant HTML & Plain Text Email Alert to corporate@odiins.in
+ */
+function sendCorporateEmailAlert(lead) {
+  var recipient = CORPORATE_EMAIL || "corporate@odiins.in";
+  var rawPhone = String(lead.phone || '').replace(/^'/, '');
+  var cleanPhone = rawPhone.replace(/[^0-9]/g, '');
+  if (cleanPhone.length === 10) cleanPhone = '91' + cleanPhone;
+
+  var candName = lead.name || "New Applicant";
+  var district = lead.district || "Odisha";
+  var roleReq = lead.requirement || lead.category || "Inquiry";
+
+  var subject = "🚨 New Inquiry: " + candName + " (" + district + ") - " + roleReq;
+
+  var plainBody = 
+    "🚨 NEW LEAD RECEIVED ON ODIINS!\n" +
+    "=========================================\n" +
+    "👤 Applicant Name:  " + candName + "\n" +
+    "📞 Mobile Number:   " + rawPhone + "\n" +
+    "📍 District / City: " + district + (lead.location ? " (" + lead.location + ")" : "") + "\n" +
+    "🎯 Requirement:     " + roleReq + "\n" +
+    "💼 Category:        " + (lead.category || "General") + "\n" +
+    "🌐 Traffic Source:  " + (lead.adSource || "Direct / Meta Ads") + "\n" +
+    "🆔 Lead ID:         " + (lead.id || "") + "\n" +
+    (lead.message ? "💬 Notes / Info:    " + lead.message + "\n" : "") +
+    "=========================================\n\n" +
+    "⚡ QUICK ACTIONS:\n" +
+    "• Call Candidate: tel:" + rawPhone + "\n" +
+    "• WhatsApp Chat: https://wa.me/" + cleanPhone + "\n" +
+    "• Open Live Leads Sheet: https://docs.google.com/spreadsheets/d/1cwfI94iE50ohBeOD4eOxK5RrUfsJIxVEZ0ftGS6Leis/edit#gid=0\n";
+
+  var htmlBody = 
+    "<div style='font-family: Arial, sans-serif; max-width: 600px; border: 1px solid #e2e8f0; border-radius: 14px; overflow: hidden; box-shadow: 0 4px 14px rgba(0,0,0,0.08);'>" +
+      "<div style='background: linear-gradient(135deg, #0F5132 0%, #157347 100%); color: #ffffff; padding: 1.25rem 1.5rem;'>" +
+        "<h2 style='margin: 0; font-size: 1.25rem; font-weight: 800;'>🚨 New Inquiry Received!</h2>" +
+        "<p style='margin: 4px 0 0 0; font-size: 0.85rem; opacity: 0.9;'>Odiins Global Services Lead Capture</p>" +
+      "</div>" +
+      "<div style='padding: 1.5rem; background: #ffffff;'>" +
+        "<table style='width: 100%; border-collapse: collapse; font-size: 0.95rem;'>" +
+          "<tr style='border-bottom: 1px solid #f1f5f9;'><td style='padding: 9px 0; color: #64748b; width: 140px;'><b>Applicant Name:</b></td><td style='padding: 9px 0; color: #0f172a; font-weight: bold;'>" + escapeHtml(candName) + "</td></tr>" +
+          "<tr style='border-bottom: 1px solid #f1f5f9;'><td style='padding: 9px 0; color: #64748b;'><b>Mobile Number:</b></td><td style='padding: 9px 0;'><a href='tel:" + rawPhone + "' style='color: #157347; font-weight: bold; font-size: 1.1rem; text-decoration: none;'>📞 " + escapeHtml(rawPhone) + "</a></td></tr>" +
+          "<tr style='border-bottom: 1px solid #f1f5f9;'><td style='padding: 9px 0; color: #64748b;'><b>District / City:</b></td><td style='padding: 9px 0; color: #0f172a;'>" + escapeHtml(district) + (lead.location ? " (" + escapeHtml(lead.location) + ")" : "") + "</td></tr>" +
+          "<tr style='border-bottom: 1px solid #f1f5f9;'><td style='padding: 9px 0; color: #64748b;'><b>Requirement / Role:</b></td><td style='padding: 9px 0; color: #0f172a; font-weight: 600;'>" + escapeHtml(roleReq) + "</td></tr>" +
+          "<tr style='border-bottom: 1px solid #f1f5f9;'><td style='padding: 9px 0; color: #64748b;'><b>Traffic Source:</b></td><td style='padding: 9px 0; color: #0f172a;'>" + escapeHtml(lead.adSource || "Direct / Meta Ads") + "</td></tr>" +
+          "<tr style='border-bottom: 1px solid #f1f5f9;'><td style='padding: 9px 0; color: #64748b;'><b>Lead ID:</b></td><td style='padding: 9px 0; font-family: monospace; color: #0f5132; font-weight: bold;'>" + escapeHtml(lead.id || "") + "</td></tr>" +
+          (lead.message ? "<tr><td style='padding: 9px 0; color: #64748b;'><b>Notes / Info:</b></td><td style='padding: 9px 0; color: #334155; font-style: italic;'>" + escapeHtml(lead.message) + "</td></tr>" : "") +
+        "</table>" +
+        "<div style='margin-top: 1.5rem;'>" +
+          "<a href='tel:" + rawPhone + "' style='background: #157347; color: #ffffff; text-decoration: none; padding: 10px 18px; border-radius: 8px; font-weight: bold; font-size: 0.9rem; display: inline-block; margin-right: 10px;'>📞 Call Candidate</a>" +
+          "<a href='https://wa.me/" + cleanPhone + "' style='background: #25D366; color: #ffffff; text-decoration: none; padding: 10px 18px; border-radius: 8px; font-weight: bold; font-size: 0.9rem; display: inline-block;'>💬 Open WhatsApp</a>" +
+        "</div>" +
+      "</div>" +
+      "<div style='background: #f8fafc; padding: 0.75rem 1.5rem; font-size: 0.78rem; color: #94a3b8; border-top: 1px solid #e2e8f0;'>" +
+        "Logged in <a href='https://docs.google.com/spreadsheets/d/1cwfI94iE50ohBeOD4eOxK5RrUfsJIxVEZ0ftGS6Leis/edit#gid=0' style='color: #157347; font-weight: 600;'>Odiins Live Leads Sheet</a>" +
+      "</div>" +
+    "</div>";
+
+  MailApp.sendEmail({
+    to: recipient,
+    subject: subject,
+    body: plainBody,
+    htmlBody: htmlBody
+  });
+}
+
+/**
+ * Instant WhatsApp alert to Admin (+91 86558 21824)
+ * Supports CallMeBot WhatsApp Gateway & Custom Webhook
+ */
+function sendWhatsAppLeadAlert(lead) {
+  var adminPhone = WHATSAPP_ADMIN_PHONE || "918655821824";
+  var rawPhone = String(lead.phone || '').replace(/^'/, '');
+  var cleanPhone = rawPhone.replace(/[^0-9]/g, '');
+  if (cleanPhone.length === 10) cleanPhone = '91' + cleanPhone;
+
+  var candName = lead.name || "New Applicant";
+  var district = lead.district || "Odisha";
+  var roleReq = lead.requirement || lead.category || "Inquiry";
+
+  var waMessage = 
+    "🚨 *NEW LEAD ON ODIINS!* ⚡\n" +
+    "━━━━━━━━━━━━━━━━━━\n" +
+    "👤 *Name:* " + candName + "\n" +
+    "📞 *Phone:* " + rawPhone + "\n" +
+    "📍 *District:* " + district + (lead.location ? " (" + lead.location + ")" : "") + "\n" +
+    "🎯 *Role:* " + roleReq + "\n" +
+    "🌐 *Source:* " + (lead.adSource || "Meta Ads") + "\n" +
+    "🆔 *ID:* " + (lead.id || "") + "\n" +
+    (lead.message ? "💬 *Info:* " + lead.message + "\n" : "") +
+    "━━━━━━━━━━━━━━━━━━\n" +
+    "📲 *WhatsApp Candidate:*\nhttps://wa.me/" + cleanPhone + "\n\n" +
+    "📊 *Live Leads Sheet:*\nhttps://docs.google.com/spreadsheets/d/1cwfI94iE50ohBeOD4eOxK5RrUfsJIxVEZ0ftGS6Leis/edit";
+
+  var props = PropertiesService.getScriptProperties();
+  var apiKey = props.getProperty("CALLMEBOT_API_KEY") || props.getProperty("WHATSAPP_API_KEY");
+
+  // A. CallMeBot WhatsApp API Gateway
+  if (apiKey) {
+    var url = "https://api.callmebot.com/whatsapp.php?phone=" + adminPhone + 
+              "&text=" + encodeURIComponent(waMessage) + 
+              "&apikey=" + encodeURIComponent(apiKey);
+    try {
+      UrlFetchApp.fetch(url, { method: "get", muteHttpExceptions: true });
+      Logger.log("WhatsApp alert sent via CallMeBot to " + adminPhone);
+    } catch (err) {
+      Logger.log("CallMeBot error: " + err.toString());
+    }
+  }
+
+  // B. Custom WhatsApp Webhook (e.g. AiSensy / Wati / Interakt / Twilio / Zapier)
+  var webhookUrl = props.getProperty("WHATSAPP_WEBHOOK_URL");
+  if (webhookUrl) {
+    try {
+      UrlFetchApp.fetch(webhookUrl, {
+        method: "post",
+        contentType: "application/json",
+        payload: JSON.stringify({
+          adminPhone: adminPhone,
+          candidateName: candName,
+          candidatePhone: rawPhone,
+          candidateDistrict: district,
+          requirement: roleReq,
+          leadId: lead.id,
+          message: waMessage
+        }),
+        muteHttpExceptions: true
+      });
+      Logger.log("WhatsApp alert sent via Custom Webhook");
+    } catch (err) {
+      Logger.log("WhatsApp Webhook error: " + err.toString());
+    }
+  }
+}
+
+/**
+ * Diagnostic test function: Run this in Apps Script to test email and WhatsApp alerts immediately!
+ */
+function testNotifications() {
+  var sampleLead = {
+    id: "TEST-LEAD-01",
+    name: "Sarbjeet Test Applicant",
+    phone: "9938078503",
+    district: "Bhubaneswar",
+    location: "Khurda",
+    requirement: "Bank CSP Operator",
+    category: "Bank CSP",
+    adSource: "System Test",
+    message: "This is a test notification to verify corporate email and WhatsApp delivery."
+  };
+
+  Logger.log("Testing email to " + CORPORATE_EMAIL + "...");
+  sendCorporateEmailAlert(sampleLead);
+  Logger.log("Email test sent successfully!");
+
+  Logger.log("Testing WhatsApp to " + WHATSAPP_ADMIN_PHONE + "...");
+  sendWhatsAppLeadAlert(sampleLead);
+  Logger.log("WhatsApp test executed!");
 }
 
 /**
