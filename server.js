@@ -257,7 +257,7 @@ function getUserActivitiesData() {
     userName: "Odiins System Engine",
     userRole: "Infrastructure Core",
     email: "corporate@odiins.in",
-    phone: "+91 99380 79601",
+    phone: "+91 99380 78503",
     location: "Bhubaneswar HQ",
     device: "Central Odisha Node",
     action: "Platform initialized: Google Sheets Webhook active, Google Tag (AW-11452908312) & Meta Pixel (2059018191609052) tracking active across 14 URLs",

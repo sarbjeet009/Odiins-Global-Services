@@ -7,7 +7,7 @@
 
 var DEFAULT_TELEGRAM_BOT_TOKEN = "8971100286:AAGyn87yt6xgQr0N1GFv6G4QU7HR9HfJvpc";
 var CORPORATE_EMAIL = "corporate@odiins.in";
-var WHATSAPP_ADMIN_PHONE = "918655821824"; // Target WhatsApp for instant alerts
+var WHATSAPP_ADMIN_PHONE = "919938078503"; // Target WhatsApp for instant alerts
 
 // ==============================================================================
 // 1. REAL-TIME LEAD CAPTURE, CRM TWO-WAY UPDATES & TELEGRAM WEBHOOK (doPost)
@@ -116,7 +116,7 @@ function doPost(e) {
       Logger.log("Email alert error: " + mailErr.toString());
     }
 
-    // 2. Instant WhatsApp API Notification to +91 86558 21824
+    // 2. Instant WhatsApp API Notification to +91 99380 78503
     try {
       sendWhatsAppLeadAlert(leadPayload);
     } catch (waErr) {
@@ -442,11 +442,11 @@ function sendCorporateEmailAlert(lead) {
 }
 
 /**
- * Instant WhatsApp alert to Admin (+91 86558 21824)
+ * Instant WhatsApp alert to Admin (+91 99380 78503)
  * Supports CallMeBot WhatsApp Gateway & Custom Webhook
  */
 function sendWhatsAppLeadAlert(lead) {
-  var adminPhone = WHATSAPP_ADMIN_PHONE || "918655821824";
+  var adminPhone = WHATSAPP_ADMIN_PHONE || "919938078503";
   var rawPhone = String(lead.phone || '').replace(/^'/, '');
   var cleanPhone = rawPhone.replace(/[^0-9]/g, '');
   if (cleanPhone.length === 10) cleanPhone = '91' + cleanPhone;

@@ -135,7 +135,7 @@ milestones = [
     ("11 Published SEO Authority Guides:", " 11 long-form (1,400+ words each) guides targeting high-commercial-intent keywords in Bhubaneswar, Cuttack, and Odisha."),
     ("Structured Data Dominance:", " 100% Schema.org JSON-LD coverage (Article + FAQPage) on all articles to capture Google Search rich snippet dropdowns."),
     ("Zero-Friction Conversion Funnels:", " Tailored lead capture for Job Seekers, Employers, Domestic Help, and Bank CSP with sticky mobile Call/WhatsApp actions."),
-    ("Triple-Layer CRM & Alert Engine:", " Automated simultaneous dispatch of every lead to Google Sheets Live CRM, Corporate Email (corporate@odiins.in), and Admin WhatsApp (+91 86558 21824).")
+    ("Triple-Layer CRM & Alert Engine:", " Automated simultaneous dispatch of every lead to Google Sheets Live CRM, Corporate Email (corporate@odiins.in), and Admin WhatsApp (+91 99380 78503).")
 ]
 for title, desc in milestones:
     bp = doc.add_paragraph(style='List Bullet')
@@ -247,7 +247,7 @@ for col_idx, text in enumerate(crm_headers):
 crm_data = [
     ("Live Google Sheet CRM", "https://docs.google.com/spreadsheets/d/1cwfI94iE50ohBeOD4eOxK5RrUfsJIxVEZ0ftGS6Leis/edit", "Real-time auto-sync on form submission"),
     ("Corporate Email Alert", "corporate@odiins.in", "Rich HTML lead card with direct tel: and wa.me dialers"),
-    ("Admin WhatsApp Alerts", "+91 86558 21824", "Instant push notification via Apps Script webhook"),
+    ("Admin WhatsApp Alerts", "+91 99380 78503", "Instant push notification via Apps Script webhook"),
     ("Executive Web Dashboard", "https://www.odiins.in/dashboard", "User: corporate@odiins.in | Pass: Odiins@Admin2026"),
     ("Sales Pipeline CRM", "https://www.odiins.in/crm", "Kanban tracking: New, Contacted, In Progress, Closed")
 ]
@@ -341,7 +341,7 @@ cards = [
     ("🚀 High-Speed Infrastructure", "Hosted on Hostinger Cloud with Mumbai Edge CDN (hcdn). Sub-15ms local latency, SSL encryption, and automated GitHub CI/CD continuous deployment."),
     ("📚 11 Published SEO Authority Guides", "11 in-depth (1,400+ words each) guides covering Security, Drivers, Accountants, Data Entry, Hospitality, Domestic Help & Bank CSP."),
     ("🏷️ Dual Schema.org Structured Data", "100% Schema markup (Article + FAQPage JSON-LD) on all pages for rich snippet Google search dropdowns and carousels."),
-    ("⚡ Triple-Layer Automated CRM Sync", "Instant zero-delay routing of every lead to Google Sheets CRM, Corporate Email (corporate@odiins.in), and WhatsApp (+91 86558 21824).")
+    ("⚡ Triple-Layer Automated CRM Sync", "Instant zero-delay routing of every lead to Google Sheets CRM, Corporate Email (corporate@odiins.in), and WhatsApp (+91 99380 78503).")
 ]
 for i, (title, desc) in enumerate(cards):
     row, col = divmod(i, 2)
@@ -456,7 +456,7 @@ create_slide_header(s5, "Centralized Lead Routing & Operational Portals")
 portals = [
     ("📗 Live Google Sheets CRM", "https://docs.google.com/spreadsheets/d/1cwfI94iE50ohBeOD4eOxK5RrUfsJIxVEZ0ftGS6Leis/edit", "Master database. Real-time auto sync on every web inquiry with full timestamp, phone, district, and requirement."),
     ("✉️ Corporate Email Notifications", "corporate@odiins.in", "Every submission instantly triggers a rich HTML table email with click-to-call (tel:) and WhatsApp (wa.me) quick response links."),
-    ("📲 WhatsApp Admin Instant Alerts", "+91 86558 21824", "Automated mobile ping sent directly to admin WhatsApp on new candidate or employer submission via webhook gateway."),
+    ("📲 WhatsApp Admin Instant Alerts", "+91 99380 78503", "Automated mobile ping sent directly to admin WhatsApp on new candidate or employer submission via webhook gateway."),
     ("📊 Executive Operations Dashboard", "https://www.odiins.in/dashboard", "Live analytics, conversion charts, and status tracking (New, Contacted, In Progress, Closed). Login: corporate@odiins.in / Odiins@Admin2026"),
     ("💼 Sales Pipeline CRM", "https://www.odiins.in/crm", "Kanban sales desk for managing corporate staffing requirements and B2B client contracts in Odisha.")
 ]

@@ -20,7 +20,7 @@ Over the past operational cycles, Odiins Global Services has transitioned from a
 5. **Triple-Layer CRM & Lead Notifications:** Automated simultaneous lead dispatch to:
    - **Google Sheets Live CRM** (spreadsheet syncing with timestamped candidate data)
    - **Corporate Email Inboxes** (`corporate@odiins.in`)
-   - **Instant WhatsApp Alerts** to the Admin Hotline (`+91 86558 21824`)
+   - **Instant WhatsApp Alerts** to the Admin Hotline (`+91 99380 78503`)
    - **Odiins Web Dashboard & Sales CRM** (`/dashboard` and `/crm`)
 
 ---
@@ -115,7 +115,7 @@ Your leads are automatically organized, stored, and routed through multiple chan
 - **Format:** High-visibility HTML table containing applicant details, direct phone dialer link (`tel:`), and instant WhatsApp initiator link (`wa.me`).
 
 ### 3. Direct WhatsApp Admin Notifications
-- **Target Number:** `+91 86558 21824`
+- **Target Number:** `+91 99380 78503`
 - **Notification Script:** Powered by the Google Apps Script webhook integration in `google-sheets-sync/Code.gs` for instant mobile alerts upon candidate submission.
 
 ### 4. Admin Web Portals & Dashboards
