@@ -95,7 +95,7 @@ title_p.paragraph_format.space_after = Pt(2)
 meta_p = doc.add_paragraph()
 meta_run = meta_p.add_run(
     "Date of Audit: November 30, 2026   |   Live Production Base: https://www.odiins.in\n"
-    "HQ: Plot 220/3482, Lane 3, Bairagi Nagar, Bhubaneswar 751006   |   Helpline: +91 99380 78503"
+    "HQ: Plot 220/3482, Lane 3, Bairagi Nagar, Bhubaneswar 751006   |   Helpline: +91 99380 78503 / +91 99380 79601"
 )
 meta_run.font.name = "Calibri"
 meta_run.font.size = Pt(9.5)
@@ -329,7 +329,7 @@ p.font.color.rgb = PPT_WHITE
 p.space_after = PptPt(18)
 
 p = tf.add_paragraph()
-p.text = "Comprehensive Audit of Website Infrastructure, 11 SEO Blogs, Ranking Signals & Lead Automation\nNovember 2026   |   Live Platform: https://www.odiins.in   |   Helpline: +91 99380 78503"
+p.text = "Comprehensive Audit of Website Infrastructure, 11 SEO Blogs, Ranking Signals & Lead Automation\nNovember 2026   |   Live Platform: https://www.odiins.in   |   Helpline: +91 99380 78503 / +91 99380 79601"
 p.font.size = PptPt(13)
 p.font.color.rgb = PptRGBColor(209, 250, 229)
 

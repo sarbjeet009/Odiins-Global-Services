@@ -4,7 +4,7 @@
 *Prepared for:* Founder & Executive Management, Odiins Global Services  
 *Live Production Base:* [https://www.odiins.in](https://www.odiins.in)  
 *Headquarters:* Plot 220/3482, Lane No. 3, Bairagi Nagar, Bhubaneswar, Odisha 751006  
-*Primary Helpline:* +91 99380 78503 | *Corporate Email:* corporate@odiins.in  
+*Primary Helplines:* +91 99380 78503 / +91 99380 79601 | *Corporate Email:* corporate@odiins.in  
 
 ---
 
